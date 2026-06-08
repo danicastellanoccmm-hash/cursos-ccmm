@@ -735,13 +735,11 @@
     <div class="form-wrap">
 
       <!--
-        IMPORTANT: Per rebre les inscripcions per correu, cal:
-        1. Crear un compte gratuït a https://formspree.io
-        2. Crear un nou formulari i copiar el codi (exemple: "abcdefgh")
-        3. Substituir "YOUR_FORM_ID" a l'atribut action per l'ID real
-        Exemple: action="https://formspree.io/f/abcdefgh"
+        Les inscripcions s'envien amb Web3Forms (https://web3forms.com).
+        L'access_key és la clau pública del formulari "Inscripcions CCMM".
       -->
-      <form id="form-inscripcio" action="https://formspree.io/f/a9e08910-fd17-4063-9e7e-5d9b32b47098" method="POST">
+      <form id="form-inscripcio" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="a9e08910-fd17-4063-9e7e-5d9b32b47098" />
 
         <!-- BLOC 1: Dades personals -->
         <div class="form-bloc">
@@ -1033,7 +1031,7 @@
     }
   });
 
-  // Gestió enviament formulari amb Formspree
+  // Gestió enviament formulari amb Web3Forms
   const form = document.getElementById('form-inscripcio');
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
